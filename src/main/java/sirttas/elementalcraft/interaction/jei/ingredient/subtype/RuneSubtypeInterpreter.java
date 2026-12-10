@@ -15,7 +15,13 @@ public class RuneSubtypeInterpreter implements ISubtypeInterpreter<ItemStack> {
 
     @Override
     public @NotNull String getLegacyStringSubtypeInfo(@NotNull ItemStack ingredient, @NotNull UidContext context) {
-        var key = RuneItem.getRune(ingredient).getKey();
+        var rune = RuneItem.getRune(ingredient);
+
+        if (rune == null) {
+            return "";
+        }
+
+        var key = rune.getKey();
 
         return key == null ? "" : key.location().toString();
     }
